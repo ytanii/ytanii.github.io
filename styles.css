@@ -1,10 +1,12 @@
-*, *::before, *::after {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
 :root {
     color-scheme: light dark;
-    --bg: light-dark(#FAF9F6, #1a1917);
+    --bg: light-dark(#faf9f6, #1a1917);
     --text: light-dark(#1f2937, #d6d3cd);
     --text-soft: light-dark(#374151, #c4c0b8);
     --heading: light-dark(#111827, #f3f1ec);
@@ -14,13 +16,12 @@
     --link: light-dark(#2563eb, #7aa2f7);
     --link-hover: light-dark(#1d4ed8, #a5c0fa);
     --focus: light-dark(rgb(37 99 235 / 25%), rgb(122 162 247 / 35%));
-    --pitt: light-dark(#003594, #FFB81C);
-    --java: light-dark(#ED8B00, #F29A1F);
-    --python: light-dark(#3776AB, #6FA8DC);
-    --c: light-dark(#00599C, #5B9BD5);
+    --pitt: light-dark(#003594, #ffb81c);
+    --java: light-dark(#a85800, #f29a1f);
+    --python: light-dark(#3776ab, #6fa8dc);
+    --c: light-dark(#00599c, #5b9bd5);
 }
 
-/* The theme toggle flips whichever scheme the system prefers */
 @media (prefers-color-scheme: light) {
     :root:has(#theme:checked) {
         color-scheme: dark;
@@ -43,10 +44,15 @@ body {
     font-size: 1.125rem;
     line-height: 1.65;
     letter-spacing: 0.01rem;
-    transition: background-color 200ms ease, color 200ms ease;
+    transition:
+        background-color 200ms ease,
+        color 200ms ease;
 }
 
-h1,h2,p,ul {
+h1,
+h2,
+p,
+ul {
     margin-top: 0;
 }
 
@@ -55,15 +61,22 @@ h1,h2,p,ul {
     color: var(--heading);
 }
 
-.pitt { color: var(--pitt); }
-.java { color: var(--java); }
-.python { color: var(--python); }
-.c { color: var(--c); }
+.pitt {
+    color: var(--pitt);
+}
+.java {
+    color: var(--java);
+}
+.python {
+    color: var(--python);
+}
+.c {
+    color: var(--c);
+}
 
 main {
     max-width: 42rem;
 }
-
 
 .nav-bar {
     display: flex;
@@ -105,13 +118,13 @@ h2 {
     text-decoration: none;
 }
 
-
 a {
     color: var(--link);
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
-    transition: color 150ms ease,
-    text-decoration-color 150ms ease;
+    transition:
+        color 150ms ease,
+        text-decoration-color 150ms ease;
 }
 
 a:hover {
@@ -133,7 +146,6 @@ a:focus-visible {
 .nav-bar a[aria-current="page"] {
     color: var(--heading);
 }
-
 
 .download-link {
     position: relative;
@@ -191,6 +203,30 @@ a:focus-visible {
 
 .theme-toggle :checked + .theme-icon {
     transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+
+    main {
+        view-transition-name: main;
+    }
+
+    ::view-transition-old(*),
+    ::view-transition-new(root),
+    ::view-transition-group(*) {
+        animation: none;
+    }
+
+    ::view-transition-old(*) {
+        display: none;
+    }
+
+    ::view-transition-new(main) {
+        animation-duration: 150ms;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
