@@ -7,13 +7,19 @@ function addThemeToggle() {
     );
 
   const toggle = document.getElementById("theme");
-  const systemDark = matchMedia("(prefers-color-scheme: dark)").matches;
-  try {
+  const systemDark = matchMedia("(prefers-color-scheme: dark)");
+  // Checked means "opposite of the system theme", so recompute it from the
+  // saved theme whenever the system theme changes.
+  const syncToggle = () => {
     const saved = localStorage.getItem("theme");
-    toggle.checked = saved !== null && (saved === "dark") !== systemDark;
+    toggle.checked = saved !== null && (saved === "dark") !== systemDark.matches;
+  };
+  try {
+    syncToggle();
+    systemDark.addEventListener("change", syncToggle);
     toggle.addEventListener("change", () => {
       if (toggle.checked)
-        localStorage.setItem("theme", systemDark ? "light" : "dark");
+        localStorage.setItem("theme", systemDark.matches ? "light" : "dark");
       else localStorage.removeItem("theme");
     });
   } catch {}

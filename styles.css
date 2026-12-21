@@ -15,7 +15,7 @@
     --border: light-dark(#e5e3de, #33312d);
     --link: light-dark(#2563eb, #7aa2f7);
     --link-hover: light-dark(#1d4ed8, #a5c0fa);
-    --focus: light-dark(rgb(37 99 235 / 25%), rgb(122 162 247 / 35%));
+    --focus: light-dark(rgb(37 99 235 / 80%), rgb(122 162 247 / 70%));
     --pitt: light-dark(#003594, #ffb81c);
     --java: light-dark(#a85800, #f29a1f);
     --python: light-dark(#3776ab, #6fa8dc);
